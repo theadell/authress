@@ -12,19 +12,41 @@ import (
 type signatureVerifier func(data, signature []byte, pubKey crypto.PublicKey) error
 
 const (
-	edDSA string = "EdDSA"
+	// EdDSA represents the EdDSA signing algorithm
+	EdDSA string = "EdDSA"
 
-	rs256 string = "RS256"
-	rs384 string = "RS384"
-	rs512 string = "RS512"
+	// RS256 represents the RSA signing algorithm with SHA-256
+	RS256 string = "RS256"
+	// RS384 represents the RSA signing algorithm with SHA-384
+	RS384 string = "RS384"
+	// RS512 represents the RSA signing algorithm with SHA-512
+	RS512 string = "RS512"
 
-	es256 string = "ES256"
-	es384 string = "ES384"
-	es512 string = "ES512"
+	// ES256 represents the ECDSA signing algorithm with SHA-256
+	ES256 string = "ES256"
+	// ES384 represents the ECDSA signing algorithm with SHA-384
+	ES384 string = "ES384"
+	// ES512 represents the ECDSA signing algorithm with SHA-512
+	ES512 string = "ES512"
 
-	hs256 string = "HS256"
-	hs384 string = "HS384"
-	hs512 string = "HS512"
+	// HS256 represents the HMAC signing algorithm with SHA-256
+	HS256 string = "HS256"
+	// HS384 represents the HMAC signing algorithm with SHA-384
+	HS384 string = "HS384"
+	// HS512 represents the HMAC signing algorithm with SHA-512
+	HS512 string = "HS512"
+
+	// Keep lowercase versions for internal use
+	edDSA string = EdDSA
+	rs256 string = RS256
+	rs384 string = RS384
+	rs512 string = RS512
+	es256 string = ES256
+	es384 string = ES384
+	es512 string = ES512
+	hs256 string = HS256
+	hs384 string = HS384
+	hs512 string = HS512
 )
 
 var verifiers = map[string]signatureVerifier{
